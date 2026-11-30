@@ -15,7 +15,6 @@ public class ReportService {
 
     private final CourseRepository courseRepository;
 
-    @Transactional(readOnly = true)
     public List<CourseStudentCountResponse> getStudentCountPerCourse() {
         return courseRepository.getStudentsPerCourse().stream()
                 .map(proj ->
@@ -28,7 +27,6 @@ public class ReportService {
                 .toList();
     }
 
-    @Transactional(readOnly = true)
     public CourseStudentCountResponse getStudentCountForCourse(long courseId) {
         CourseStudentCountResponse studentCountForCourse = courseRepository.getStudentCountForCourse(courseId);
         if (studentCountForCourse == null) {

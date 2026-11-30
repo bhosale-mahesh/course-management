@@ -31,7 +31,6 @@ public class StudentService {
                 .build();
     }
 
-    @Transactional(readOnly = true)
     public Page<StudentResponse> getAllStudents(Pageable pageable) {
         return studentRepository.findAll(pageable).map(this::toStudentResponse);
     }
@@ -58,7 +57,6 @@ public class StudentService {
         return toStudentResponse(updatedStudent);
     }
 
-    @Transactional(readOnly = true)
     public StudentResponse getStudentById(Long id) {
         Student student = getStudentOrThrow(id);
         return toStudentResponse(student);
@@ -70,7 +68,6 @@ public class StudentService {
         );
     }
 
-    @Transactional(readOnly = true)
     public Page<StudentResponse> getStudentsByName(String name, Pageable pageable) {
         return studentRepository.findByNameContainingIgnoreCase(name, pageable).map(this::toStudentResponse);
     }
@@ -97,7 +94,6 @@ public class StudentService {
         studentRepository.save(student);
     }
 
-    @Transactional(readOnly = true)
     public List<CourseResponse> getEnrolledCourses(Long studentId) {
         Student student = getStudentOrThrow(studentId);
         return student.getCourses().stream().map(

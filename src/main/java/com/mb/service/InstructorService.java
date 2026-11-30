@@ -18,8 +18,6 @@ public class InstructorService {
 
     private final InstructorRepository instructorRepository;
 
-
-    @Transactional(readOnly = true)
     public Page<InstructorResponse> getAllInstructors(Pageable pageable) {
         return instructorRepository.findAll(pageable).map(this::toInstructorResponse);
     }
@@ -50,14 +48,12 @@ public class InstructorService {
         return toInstructorResponse(instructor);
     }
 
-    @Transactional(readOnly = true)
     public Instructor getInstructorOrThrow(Long id) {
         return instructorRepository.findById(id).orElseThrow(
                 () -> new ResourceNotFoundException("Instructor with id " + id + " not found")
         );
     }
 
-    @Transactional(readOnly = true)
     public Page<InstructorResponse> getInstructorsByName(String name, Pageable pageable) {
         return instructorRepository.findByNameContainingIgnoreCase(name, pageable).map(this::toInstructorResponse);
     }

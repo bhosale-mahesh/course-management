@@ -32,7 +32,6 @@ public class CourseService {
                 .build();
     }
 
-    @Transactional(readOnly = true)
     public Page<CourseResponse> getAllCourses(Pageable pageable) {
         return courseRepository.findAll(pageable).map(this::toCourseResponse);
     }
@@ -55,7 +54,6 @@ public class CourseService {
         return toCourseResponse(course);
     }
 
-    @Transactional(readOnly = true)
     public Course getCourseOrThrow(Long id) {
         return courseRepository.findById(id).orElseThrow(
                 () -> new ResourceNotFoundException("Course with id: " + id + " not found")
@@ -74,7 +72,6 @@ public class CourseService {
         return toCourseResponse(updatedCourse);
     }
 
-    @Transactional(readOnly = true)
     public Page<CourseResponse> searchByPrice(BigDecimal maxPrice, Pageable pageable) {
         return courseRepository.findByPriceLessThanEqual(maxPrice, pageable).map(this::toCourseResponse);
     }
