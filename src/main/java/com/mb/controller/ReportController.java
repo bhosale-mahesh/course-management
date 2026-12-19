@@ -1,5 +1,6 @@
 package com.mb.controller;
 
+import com.mb.aspect.ApiLogger;
 import com.mb.dto.response.CourseStudentCountResponse;
 import com.mb.service.ReportService;
 import lombok.RequiredArgsConstructor;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+@ApiLogger
 @RestController
 @RequestMapping("/v1/api/reports")
 @RequiredArgsConstructor

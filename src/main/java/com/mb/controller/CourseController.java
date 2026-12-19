@@ -1,5 +1,6 @@
 package com.mb.controller;
 
+import com.mb.aspect.ApiLogger;
 import com.mb.dto.request.CourseRequest;
 import com.mb.dto.response.CourseResponse;
 import com.mb.dto.response.PaginatedResponse;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
 
+@ApiLogger
 @RestController
 @RequestMapping("/v1/api/courses")
 @RequiredArgsConstructor

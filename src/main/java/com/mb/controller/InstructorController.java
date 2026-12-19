@@ -1,5 +1,6 @@
 package com.mb.controller;
 
+import com.mb.aspect.ApiLogger;
 import com.mb.dto.request.InstructorRequest;
 import com.mb.dto.response.InstructorResponse;
 import com.mb.dto.response.PaginatedResponse;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+@ApiLogger
 @RestController
 @RequestMapping("/v1/api/instructors")
 @RequiredArgsConstructor
